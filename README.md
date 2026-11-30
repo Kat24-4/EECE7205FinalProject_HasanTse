@@ -92,7 +92,6 @@ The outputs of the experiment run can be found in the `/algoExperiment` folder o
 | 500        | 187   | 160   | 157   | 133   | 129   | 153.2   |
 | 1000       | 191   | 221   | 180   | 229   | 227   | 209.6   |
 
-#### Memory Consumption Results 
 #### Backtracking Algorithm
 
 | Input Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average |
@@ -100,6 +99,23 @@ The outputs of the experiment run can be found in the `/algoExperiment` folder o
 | 50         | 17    | 18    | 16    | 20    | 10    | 16.2    |
 | 500        | 241   | 115   | 110   | 125   | 114   | 141     |
 | 1000       | 233   | 177   | 178   | 185   | 169   | 188.4   |
+
+#### Memory Consumption Results 
+#### Memory Usage (in bytes)
+> **Note:** The formula for Backtracking Stack is  
+> [Stack Size of Backtracking Color Function] + [Stack Size of Backtracking Util Function] × (Number of Times Backtracking Util is Called)
+
+| Memory     | Greedy | Backtracking          |
+|------------|-------:|----------------------:|
+| Heap 50    | 256    | 248                   |
+| Stack 50   | 336    | 144 + 144(51) = 7,488 |
+| **Total 50** | **592** | **7,736**          |
+| Heap 500   | 2,056  | 2,048                 |
+| Stack 500  | 336    | 144 + 144(501) = 72,288 |
+| **Total 500** | **2,392** | **74,336**      |
+| Heap 1000  | 4,056  | 4,048                 |
+| Stack 1000 | 336    | 144 + 144(1001) = 144,288 |
+| **Total 1000** | **4,392** | **148,336**  |
 
 #### Conclusion 
 
