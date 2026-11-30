@@ -74,7 +74,7 @@ vector<Course*> loadData(ifstream& file) {
         string item = "";
         bool inQuotes = false;
 
-        for (int i = 0; i < line.length(); i++) {
+        for (size_t i = 0; i < line.length(); i++) {
             char ch = line[i];
 
             if (ch == '"') {
@@ -167,7 +167,7 @@ void assignRoomsAndTimes(vector<Course*>& courses, vector<int> graphColors) {
         return; 
     }
 
-    for (int i = 0; i < courses.size(); i++) {
+    for (size_t i = 0; i < courses.size(); i++) {
         int courseColor = graphColors[i];
         if (courseColor >= NUM_TIME_SLOTS) {
             cout << "Not enough time slots for a conflict-free schedule!" << endl;
@@ -195,7 +195,7 @@ void writeFile(vector<Course*>& courses, string fileName) {
     for (const Course* c : courses) {
         saveFile << c->name << "," << c->professor << ",\"";
 
-        for (int i = 0; i < c->students.size(); i++) {
+        for (size_t i = 0; i < c->students.size(); i++) {
             saveFile << c->students[i];
 
             if (i != c->students.size() - 1) {
@@ -399,6 +399,7 @@ int main() {
     cout << "\t6: Failure Input" << endl; 
     cout << "\t7: Upload Your Own File" << endl; 
     cout << "\t8: Algorithm Comparison Experiement" << endl; 
+    cout << "\t9: Exit" << endl; 
 
     int numCase; 
     string fileName;
@@ -433,6 +434,7 @@ int main() {
                 break; 
             }
             case 8: return algoExperiment();
+            case 9: cout << "Goodbye!" << endl; return 0; 
             default:
                 cout << "Invalid Selection. Please Select (1-6): " << endl;
         }
