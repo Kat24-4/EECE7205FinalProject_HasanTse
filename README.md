@@ -84,7 +84,7 @@ To see full details, see "Section 3: Experimental Evaluation" of the [Final_Proj
 The outputs of the experiment run can be found in the `/algoExperiment` folder of this project. This folder includes the schedules generated from both Greedy Coloring and Backtracking for all three input sizes, and the stack usage document ("final-graph.su") generated during compile time used to calculate the stack usage for each algorithm.  
 
 #### Time Comparison Results 
-## Greedy Algorithm
+#### Greedy Algorithm
 
 | Input Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average |
 |-----------:|------:|------:|------:|------:|------:|--------:|
@@ -93,7 +93,7 @@ The outputs of the experiment run can be found in the `/algoExperiment` folder o
 | 1000       | 191   | 221   | 180   | 229   | 227   | 209.6   |
 
 #### Memory Consumption Results 
-## Backtracking Algorithm
+#### Backtracking Algorithm
 
 | Input Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average |
 |-----------:|------:|------:|------:|------:|------:|--------:|
