@@ -41,7 +41,7 @@ Nashita Hasan, Katherine Tse
   - menu for running tests
 
 ### Iteration 4
-- Complete Application and Algorithm Evaluation (see [Final_Project_Iteration4_HasanTse.pdf]() for further details)
+- Complete Application and Algorithm Evaluation (see [Final_Project_Iteration4_HasanTse.pdf](https://github.com/Kat24-4/EECE7205FinalProject_HasanTse/blob/main/docs/Final_Project_Iteration4_HasanTse.pdf) for further details)
   - backtracking algorithm
   - instructions and capabilites for user uploaded data files
   - algorithm comparison and evaluation
@@ -78,7 +78,7 @@ To test the differences between Greedy Coloring and Backtracking Coloring, execu
 
 The C++ <chrono> library was used to measure the execution time of the program for each run. Overridden "new" and "delete" functions were used to gather the peak heap memory used, and a combination of tracking the number of recursive calls and the amount of stack memory reported by the g++ "-fstack-usage" flag was used to calculate the call stack memory usage. 
 
-To see full details, see "Section 3: Experimental Evaluation" of the [Final_Project_Iteration4_HasanTse.pdf]() in the `/docs` folder.
+To see full details, see "Section 3: Experimental Evaluation" of the [Final_Project_Iteration4_HasanTse.pdf](https://github.com/Kat24-4/EECE7205FinalProject_HasanTse/blob/main/docs/Final_Project_Iteration4_HasanTse.pdf) in the `/docs` folder.
 
 ### Experiment Results 
 The outputs of the experiment run can be found in the `/algoExperiment` folder of this project. This folder includes the schedules generated from both Greedy Coloring and Backtracking for all three input sizes, and the stack usage document ("final-graph.su") generated during compile time used to calculate the stack usage for each algorithm.  
@@ -116,6 +116,8 @@ The outputs of the experiment run can be found in the `/algoExperiment` folder o
 | Heap 1000  | 4,056  | 4,048                 |
 | Stack 1000 | 336    | 144 + 144(1001) = 144,288 |
 | **Total 1000** | **4,392** | **148,336**  |
+
+<img width="1054" height="1057" alt="MemGraph" src="https://github.com/user-attachments/assets/15dca761-d7b9-404e-8174-bb8dccd8b01f" />
 
 #### Conclusion 
 Backtracking ran slightly faster than Greedy, though the margin was negligible and did not fully match our complexity analysis, which predicted it would be slower. That slowdown only appeared in the 50-course case and the 1000-course case, where Backtracking failed to finish. Memory results matched our expectations: Greedy used far less because Backtracking's recursion grows the call stack significantly. Greedy is fast and memory efficient but guarantees neither a solution nor an optimal one, while Backtracking can better ensure a solution in smaller cases at the cost of time and memory. Since our implementations are not fully optimized, Backtracking times out on large inputs even when a solution exists, which limited how thoroughly we could test each algorithm. Based on our testing and results, this brings us to the conclusion that the Greedy algorithm is best suited for solving this problem.
