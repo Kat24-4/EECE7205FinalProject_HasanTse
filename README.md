@@ -118,6 +118,7 @@ The outputs of the experiment run can be found in the `/algoExperiment` folder o
 | **Total 1000** | **4,392** | **148,336**  |
 
 #### Conclusion 
+Backtracking ran slightly faster than Greedy, though the margin was negligible and did not fully match our complexity analysis, which predicted it would be slower. That slowdown only appeared in the 50-course case and the 1000-course case, where Backtracking failed to finish. Memory results matched our expectations: Greedy used far less because Backtracking's recursion grows the call stack significantly. Greedy is fast and memory efficient but guarantees neither a solution nor an optimal one, while Backtracking can better ensure a solution in smaller cases at the cost of time and memory. Since our implementations are not fully optimized, Backtracking times out on large inputs even when a solution exists, which limited how thoroughly we could test each algorithm. Based on our testing and results, this brings us to the conclusion that the Greedy algorithm is best suited for solving this problem.
 
 ### How to Recreate the Results
 To run the Algorithm Experiment, follow the build and run instructions and select `8` once prompted to select from the menu. 
