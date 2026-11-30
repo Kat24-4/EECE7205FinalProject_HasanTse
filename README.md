@@ -13,7 +13,8 @@ Nashita Hasan, Katherine Tse
   - Professor overlap checking (i.e. one professor cannot teach/hold an exam at the same time)
   - Student overlap checking (i.e. one student cannot attend two classes/exams at the same time)
   -  Room scheduling conflict checking (i.e. one room cannot hold two classes/exams at the same time)
-- **Expected Inputs**: A datafile containing Information on exams and courses that include the professor and student list; the number of available rooms and the time slot range for scheduling. 
+- **Expected Inputs**: A datafile containing Information on exams and courses that include the professor and student list
+- **Constraints**: the number of available rooms and the time slot range for scheduling. 
 - **Expected Outputs**: All courses and exams with their assigned room and time displayed neatly. 
 
 ## Current Progress
@@ -45,12 +46,8 @@ Nashita Hasan, Katherine Tse
   - instructions and capabilites for user uploaded data files
   - algorithm comparison and evaluation
 
-## Program Strengths and Limitations
-The strengths of our program is as follows: 
-- [add strenths once final algorithm decided on]
-
+## Program Limitations
 At this time, we recognize the following limitations with our current implementation: 
-
 - The program requires that professor and student names be typed exactly the same in order to find a match. This means that if there is an extra space between a first and a last name, or if capitalization is off, the program will not flag the overlap.
 - The program does not optimize the time table. This means that the courses will be assigned to the earliest time possible which creates a morning heavy schedule.
 - The program currently only runs with a CSV file input. Other file formats are not supported.
@@ -79,19 +76,56 @@ All of these datasets can be tried by selecting the corresponding item through t
 ### About the Experiment 
 To test the differences between Greedy Coloring and Backtracking Coloring, execution time and memory consumption was measured for both algorithms on three different input sizes (50 courses, 500 courses, 1000 courses).
 
+The C++ <chrono> library was used to measure the execution time of the program for each run. Overridden "new" and "delete" functions were used to gather the peak heap memory used, and a combination of tracking the number of recursive calls and the amount of stack memory reported by the g++ "-fstack-usage" flag was used to calculate the call stack memory usage. 
+
 To see full details, see "Section 3: Experimental Evaluation" of the [Final_Project_Iteration4_HasanTse.pdf]() in the `/docs` folder.
 
-### Experiement Results 
+### Experiment Results 
+The outputs of the experiment run can be found in the `/algoExperiment` folder of this project. This folder includes the schedules generated from both Greedy Coloring and Backtracking for all three input sizes, and the stack usage document ("final-graph.su") generated during compile time used to calculate the stack usage for each algorithm.  
+
 #### Time Comparison Results 
+#### Greedy Algorithm
+
+| Input Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average |
+|-----------:|------:|------:|------:|------:|------:|--------:|
+| 50         | 15    | 14    | 13    | 13    | 14    | 13.8    |
+| 500        | 187   | 160   | 157   | 133   | 129   | 153.2   |
+| 1000       | 191   | 221   | 180   | 229   | 227   | 209.6   |
+
+#### Backtracking Algorithm
+
+| Input Size | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Average |
+|-----------:|------:|------:|------:|------:|------:|--------:|
+| 50         | 17    | 18    | 16    | 20    | 10    | 16.2    |
+| 500        | 241   | 115   | 110   | 125   | 114   | 141     |
+| 1000       | 233   | 177   | 178   | 185   | 169   | 188.4   |
 
 #### Memory Consumption Results 
+#### Memory Usage (in bytes)
+> **Note:** The formula for Backtracking Stack is  
+> [Stack Size of Backtracking Color Function] + [Stack Size of Backtracking Util Function] × (Number of Times Backtracking Util is Called)
+
+| Memory     | Greedy | Backtracking          |
+|------------|-------:|----------------------:|
+| Heap 50    | 256    | 248                   |
+| Stack 50   | 336    | 144 + 144(51) = 7,488 |
+| **Total 50** | **592** | **7,736**          |
+| Heap 500   | 2,056  | 2,048                 |
+| Stack 500  | 336    | 144 + 144(501) = 72,288 |
+| **Total 500** | **2,392** | **74,336**      |
+| Heap 1000  | 4,056  | 4,048                 |
+| Stack 1000 | 336    | 144 + 144(1001) = 144,288 |
+| **Total 1000** | **4,392** | **148,336**  |
 
 #### Conclusion 
+Backtracking ran slightly faster than Greedy, though the margin was negligible and did not fully match our complexity analysis, which predicted it would be slower. That slowdown only appeared in the 50-course case and the 1000-course case, where Backtracking failed to finish. Memory results matched our expectations: Greedy used far less because Backtracking's recursion grows the call stack significantly. Greedy is fast and memory efficient but guarantees neither a solution nor an optimal one, while Backtracking can better ensure a solution in smaller cases at the cost of time and memory. Since our implementations are not fully optimized, Backtracking times out on large inputs even when a solution exists, which limited how thoroughly we could test each algorithm. Based on our testing and results, this brings us to the conclusion that the Greedy algorithm is best suited for solving this problem.
 
 ### How to Recreate the Results
 To run the Algorithm Experiment, follow the build and run instructions and select `8` once prompted to select from the menu. 
 
 You should expect an output like this: 
+
+<img width="690" height="892" alt="experimentSample" src="https://github.com/user-attachments/assets/8b0df2f2-42a5-4b1a-93fd-aef62596c8cc" />
 
 ## Example Execution
 ### Small Sample Execution
@@ -101,7 +135,7 @@ Input:
 
 Run:
 
-<img width="617" height="202" alt="sampleSession1" src="https://github.com/user-attachments/assets/cd5c34fd-42a8-4590-97b8-06c4125669a2" />
+<img width="607" height="321" alt="normalSample" src="https://github.com/user-attachments/assets/214af6f0-b552-4862-96bc-7077d8146d83" />
 
 Output:
 
@@ -112,8 +146,13 @@ Input: see "large.csv" in the `data` folder for large input data
 
 Run:
 
-<img width="606" height="220" alt="sampleSession2" src="https://github.com/user-attachments/assets/603cbdc4-cac8-4384-a5d6-36b402a4c332" />
+<img width="618" height="316" alt="largeSample" src="https://github.com/user-attachments/assets/49460b3b-55e2-4eca-93a3-41f8c002f8c2" />
 
 
 Output: see "largeOutput.csv" in the `data` for the output
 
+## External Resource Acknowledgements
+- Claude AI: Used to help debug and generate large sample datasets
+- GeeksForGeeks: Used as resources on Greedy Coloring and Backtracking algorithms
+  - Greedy Graph Coloring: [https://www.geeksforgeeks.org/dsa/graph-coloring-set-2-greedy-algorithm/](https://www.geeksforgeeks.org/dsa/graph-coloring-set-2-greedy-algorithm/)
+  - Backtracking: [https://www.geeksforgeeks.org/dsa/graph-coloring-applications/](https://www.geeksforgeeks.org/dsa/graph-coloring-applications/) 
