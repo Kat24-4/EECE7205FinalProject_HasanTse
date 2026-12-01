@@ -1,0 +1,37 @@
+==Requirements==
+
+Operating system
+  - Linux, WSL (Ubuntu recommended)
+
+Toolchain
+  - g++ 7 or newer with C++17 support (-std=c++17)
+  - GNU make
+  - Add On Ubuntu/WSL: sudo apt install build-essential
+
+Libraries
+  - C++ standard library only 
+    - no third-party dependencies
+
+Project layout
+  - src/            all .cpp and .h files
+  - data/           input CSV files (normal.csv, TestCase_50.csv, where you place your own CSV to use)
+  - docs/           project documentation (iteration documents, technical report)
+  - algoExperiment/ the output files of the Algorithm Experiment and the stack memory report for the functions
+  - Makefile at the project root
+  - README.md at the project root
+  - Requirements.txt at the project root
+
+Build and run (from the project root)
+  - make        (compiles the code and creates an executable, places build files in a separate build folder)
+  - ./scheduler (runs the executable created by make)
+  - make clean  (removes the executable and build files from the project once done)
+
+Input format
+  - CSV file with one course per line:
+      name of class,name of professor,"student1, student2, student3"
+  - Example:
+      BB101 Intro to Biology,John Doe,"Jane Doe, Bob Doe, Alice Doe"
+
+Output
+  - Generated schedules are written to the current directory
+    (ex. schedule.csv)
