@@ -21,6 +21,13 @@ Project layout
   - README.md at the project root
   - Requirements.txt at the project root
 
+Constraints 
+  - in the file "limitations.h" in the src/ folder, the following constraints are separate
+    - NUM_TIME_SLOTS : the maximum number of time slots available (corresponds to number of colors)
+    - TOTAL_ROOMS : the total number of rooms per time slot (caps out how many vertices can be assigned to one color)
+    - TIMES : a vector of all of the time slots represented as strings, size of vector = NUM_TIME_SLOTS
+    - ROOMS : a vector of all of the room numbers represented as integers, size of vector = TOTAL_ROOMS
+
 Build and run (from the project root)
   - make        (compiles the code and creates an executable, places build files in a separate build folder)
   - ./scheduler (runs the executable created by make)
